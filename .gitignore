@@ -1,0 +1,11 @@
+bin/
+obj/
+dist/
+__pycache__/
+*.pyc
+/artifacts/
+/assets/branding/**/provenance.json
+/.venv/
+/.pytest_cache/
+.env
+.env.*

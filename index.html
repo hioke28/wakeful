@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101329" />
+    <title>Wakeful — Rest while it runs</title>
+    <link rel="icon" href="favicon.svg?v=approved-20261024" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="favicon.svg?v=approved-20261024" width="42" height="42" alt="" aria-hidden="true" />
+        <span>
+          <strong>Wakeful</strong>
+          <small>REST WHILE IT RUNS</small>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <span class="wake-badge"><i aria-hidden="true"></i><span id="wakeBadgeText">Screen lock off</span></span>
+        <button id="fullscreenButton" class="icon-button" type="button" aria-label="Enter fullscreen" aria-pressed="false">⛶</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="session-card" aria-labelledby="sessionHeading">
+        <div class="session-heading">
+          <div>
+            <p id="sessionHeading" class="section-label">Session</p>
+            <p id="statusNote" class="status-note" role="status" aria-live="polite" aria-atomic="true">Ready when you are</p>
+          </div>
+          <span id="screenState" class="screen-state" aria-hidden="true">▣</span>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Session mode">
+          <button class="mode-button active" type="button" data-mode="timer" aria-pressed="true">Timer</button>
+          <button class="mode-button" type="button" data-mode="stopwatch" aria-pressed="false">Stopwatch</button>
+        </div>
+
+        <div id="recoveryPanel" class="feedback recovery-panel" role="region" aria-labelledby="recoveryHeading" hidden>
+          <strong id="recoveryHeading">Your previous session is here</strong>
+          <p id="recoveryNote"></p>
+          <button id="discardRecoveryButton" class="text-button" type="button">Discard session</button>
+        </div>
+
+        <div class="timer-wrap" id="timerHalo">
+          <div class="timer-ring" id="timerRing">
+            <div class="timer-face">
+              <span id="clockLabel" class="clock-label">Duration</span>
+              <output id="clockDisplay" class="clock-display" role="timer" aria-live="off" aria-label="Timer duration">01:00:00</output>
+              <span id="clockCaption" class="clock-caption">1 hr</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="presetRow" class="presets" role="group" aria-label="Timer duration presets">
+          <button type="button" data-minutes="15" aria-pressed="false">15 min</button>
+          <button type="button" data-minutes="30" aria-pressed="false">30 min</button>
+          <button type="button" data-minutes="60" class="active" aria-pressed="true">1 hr</button>
+          <button type="button" data-minutes="120" aria-pressed="false">2 hr</button>
+        </div>
+        <div id="stopwatchHint" class="stopwatch-hint" hidden>Counts upward until you pause it</div>
+
+        <div class="main-actions">
+          <button id="startButton" class="primary-button" type="button"><span aria-hidden="true">▶</span> Start timer</button>
+          <button id="resetButton" class="icon-button action-icon" type="button" aria-label="Reset stopwatch" hidden>↻</button>
+          <button id="customizeButton" class="secondary-button" type="button" aria-expanded="false" aria-controls="settingsPanel"><span aria-hidden="true">✎</span> Customize</button>
+        </div>
+
+        <form id="settingsPanel" class="settings-panel" aria-label="Customize session" novalidate hidden>
+          <label for="messageInput">Bedside message</label>
+          <textarea id="messageInput" maxlength="110" rows="3">Rest easy. Your work is still running.</textarea>
+
+          <fieldset id="durationFields" class="duration-fields">
+            <legend>Timer duration</legend>
+            <label>Hours<input id="hoursInput" type="number" min="0" max="24" step="1" inputmode="numeric" aria-describedby="durationHint settingsError" value="1" required /></label>
+            <label>Minutes<input id="minutesInput" type="number" min="0" max="59" step="1" inputmode="numeric" aria-describedby="durationHint settingsError" value="0" required /></label>
+          </fieldset>
+          <p id="durationHint" class="field-hint">Choose 1 minute to 24 hours.</p>
+          <p id="settingsError" class="field-error" role="alert" hidden></p>
+
+          <div class="settings-actions">
+            <button id="cancelSettingsButton" class="text-button" type="button">Cancel</button>
+            <button class="save-button" type="submit">Apply changes</button>
+          </div>
+        </form>
+
+        <div id="wakeFeedback" class="feedback wake-feedback" hidden>
+          <p id="wakeDetail"></p>
+          <button id="retryWakeButton" class="text-button" type="button">Retry screen lock</button>
+        </div>
+        <p id="storageNotice" class="field-hint" role="status" hidden>Browser storage is unavailable. Changes last for this tab; session recovery is unavailable.</p>
+        <p class="notice"><span>◇</span> Wakeful prevents display sleep in timer and stopwatch modes where supported. Microsoft Teams manages presence separately, so this page cannot guarantee an Available status.</p>
+      </section>
+      <section class="message-area">
+        <p class="eyebrow"><span></span> Quiet mode</p>
+        <h1 id="displayMessage">Rest easy. Your work is still running.</h1>
+        <p class="intro">Keep this tab visible. Wakeful keeps your display awake while a session runs, where your browser allows it.</p>
+        <div class="privacy-row">
+          <span>◇ Runs only in this browser</span>
+          <span>✓ No sign-in or data sharing</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Made for long renders, builds, and quiet nights.</span>
+      <span>Keep this tab visible for the best results.</span>
+    </footer>
+  </body>
+</html>
